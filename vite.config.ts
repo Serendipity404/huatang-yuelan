@@ -18,20 +18,22 @@ export default defineConfig({
   plugins: [vue(), monkey({
     entry: 'src/main.ts',
     userscript: {
-      name: '98堂-预览',
+      name: '花堂悦览',
       namespace: 'https://github.com/Serendipity404',
       author: 'Serendipity404',
-      description: '98堂[原色花堂]增强：图片预览-无缝翻页-搜索页优化-普通页/搜索页关键词过滤',
+      description: '98堂[原色花堂]浏览增强：图片与附件预览、无缝翻页、搜索优化、关键词与板块过滤',
       version: '1.15.0',
+      // Apply forum filters before first paint. Vue still waits for DOMContentLoaded.
+      'run-at': 'document-start',
       match: ['https://*.sehuatang.net/*', 'https://*.sehuatang.org/*'],
-      icon: 'https://www.google.com/s2/favicons?sz=64&domain=sehuatang.org',
+      icon: 'https://raw.githubusercontent.com/Serendipity404/huatang-yuelan/master/assets/icon.svg',
       license: 'MIT',
       $extra: {
-        modified: '2026-12-06 Serendipity404 — 更新 GitHub 发布元数据。',
+        modified: '2026-12-23 Serendipity404 — 项目更名为花堂悦览，更新图标与元数据。',
       },
       grant: ['GM_getValue', 'GM_setValue', 'GM_xmlhttpRequest'],
       connect: ['sehuatang.net', 'sehuatang.org', '*'],
     },
-    build: { fileName: '98tools.user.js' },
+    build: { fileName: 'huatang-yuelan.user.js' },
   })],
 })

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-label="花堂悦览 98堂论坛浏览增强脚本">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22113c"/>
+      <stop offset="0.52" stop-color="#351a4a"/>
+      <stop offset="1" stop-color="#0e142b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="0.5" stop-color="#ff9bb3"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="img1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fb7185"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="img2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="img3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.2" cy="0.1" r="0.9">
+      <stop offset="0" stop-color="#ff8fb0" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#ff8fb0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.9" cy="0.9" r="0.8">
+      <stop offset="0" stop-color="#818cf8" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <style>
+      text { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="460" rx="36" fill="url(#bg)"/>
+  <rect width="1200" height="460" rx="36" fill="url(#glowA)"/>
+  <rect width="1200" height="460" rx="36" fill="url(#glowB)"/>
+  <rect x="1" y="1" width="1198" height="458" rx="35" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+
+  <!-- decorative dots -->
+  <g fill="#ffffff" opacity="0.1">
+    <circle cx="72" cy="372" r="3"/><circle cx="102" cy="398" r="2"/><circle cx="132" cy="372" r="3"/>
+    <circle cx="162" cy="398" r="2"/><circle cx="192" cy="372" r="3"/><circle cx="222" cy="398" r="2"/>
+    <circle cx="252" cy="372" r="3"/><circle cx="282" cy="398" r="2"/>
+  </g>
+
+  <!-- icon -->
+  <g transform="translate(64 58)">
+    <rect width="92" height="92" rx="24" fill="#1b1033" stroke="#ffffff" stroke-opacity="0.18"/>
+    <circle cx="46" cy="46" r="28" fill="none" stroke="url(#accent)" stroke-width="2.4" stroke-dasharray="58 13 76 21" opacity="0.9"/>
+    <g transform="translate(46 47)" fill="url(#accent)">
+      <path d="M0 2 C 9 -6 11 -18 0 -27 C -11 -18 -9 -6 0 2 Z"/>
+      <path d="M0 2 C 9 -6 11 -18 0 -27 C -11 -18 -9 -6 0 2 Z" transform="rotate(72)" opacity="0.86"/>
+      <path d="M0 2 C 9 -6 11 -18 0 -27 C -11 -18 -9 -6 0 2 Z" transform="rotate(144)" opacity="0.76"/>
+      <path d="M0 2 C 9 -6 11 -18 0 -27 C -11 -18 -9 -6 0 2 Z" transform="rotate(216)" opacity="0.86"/>
+      <path d="M0 2 C 9 -6 11 -18 0 -27 C -11 -18 -9 -6 0 2 Z" transform="rotate(288)" opacity="0.76"/>
+    </g>
+    <circle cx="46" cy="47" r="5.5" fill="#ffe08a"/>
+    <circle cx="46" cy="47" r="2.2" fill="#fff7ed"/>
+  </g>
+
+  <!-- title block -->
+  <text x="180" y="106" fill="#fff7ed" font-size="58" font-weight="700" letter-spacing="4">花堂悦览</text>
+  <text x="183" y="144" fill="#f9a8d4" font-size="22" font-weight="500" letter-spacing="1.5">98堂论坛 · 浏览增强脚本</text>
+  <text x="64" y="216" fill="#e2e8f0" font-size="20">把帖子预览、无缝翻页、关键词过滤与手机适配，</text>
+  <text x="64" y="250" fill="#e2e8f0" font-size="20">收进一个安静顺手的浏览器脚本里。</text>
+
+  <!-- pills -->
+  <g font-size="15" font-weight="600">
+    <rect x="64" y="286" width="120" height="38" rx="19" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="124" y="311" text-anchor="middle" fill="#ffe08a">Violentmonkey</text>
+    <rect x="196" y="286" width="104" height="38" rx="19" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="248" y="311" text-anchor="middle" fill="#f9a8d4">桌面 / 手机</text>
+    <rect x="312" y="286" width="88" height="38" rx="19" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="356" y="311" text-anchor="middle" fill="#c4b5fd">MIT</text>
+  </g>
+
+  <text x="64" y="392" fill="#94a3b8" font-size="16">适用于 *.sehuatang.net · *.sehuatang.org</text>
+
+  <!-- mock browser -->
+  <g transform="translate(650 44)">
+    <rect x="0" y="0" width="500" height="372" rx="20" fill="#0b1124" stroke="#ffffff" stroke-opacity="0.16"/>
+    <rect x="0" y="0" width="500" height="42" rx="20" fill="#ffffff" fill-opacity="0.06"/>
+    <rect x="0" y="22" width="500" height="20" fill="#ffffff" fill-opacity="0.06"/>
+    <circle cx="24" cy="21" r="5" fill="#fb7185"/>
+    <circle cx="42" cy="21" r="5" fill="#fbbf24"/>
+    <circle cx="60" cy="21" r="5" fill="#34d399"/>
+    <rect x="96" y="12" width="250" height="18" rx="9" fill="#ffffff" fill-opacity="0.08"/>
+    <text x="112" y="26" fill="#94a3b8" font-size="11">sehuatang.org/forum-…</text>
+
+    <!-- thread row 1 -->
+    <g transform="translate(20 58)">
+      <rect width="460" height="92" rx="14" fill="url(#card)" stroke="#ffffff" stroke-opacity="0.1"/>
+      <rect x="14" y="14" width="76" height="64" rx="10" fill="url(#img1)"/>
+      <rect x="104" y="20" width="250" height="10" rx="5" fill="#ffffff" fill-opacity="0.55"/>
+      <rect x="104" y="40" width="180" height="8" rx="4" fill="#ffffff" fill-opacity="0.22"/>
+      <rect x="104" y="58" width="120" height="8" rx="4" fill="#ffffff" fill-opacity="0.14"/>
+    </g>
+
+    <!-- thread row 2 with image previews -->
+    <g transform="translate(20 162)">
+      <rect width="460" height="142" rx="14" fill="url(#card)" stroke="#ff9bb3" stroke-opacity="0.35"/>
+      <rect x="14" y="16" width="76" height="64" rx="10" fill="url(#img1)"/>
+      <rect x="104" y="20" width="230" height="10" rx="5" fill="#ffffff" fill-opacity="0.55"/>
+      <rect x="104" y="40" width="160" height="8" rx="4" fill="#ffffff" fill-opacity="0.22"/>
+      <g transform="translate(14 92)">
+        <rect width="132" height="36" rx="8" fill="url(#img1)"/>
+        <rect x="144" width="132" height="36" rx="8" fill="url(#img2)"/>
+        <rect x="288" width="132" height="36" rx="8" fill="url(#img3)"/>
+      </g>
+    </g>
+
+    <!-- thread row 3 -->
+    <g transform="translate(20 316)" opacity="0.75">
+      <rect width="460" height="42" rx="12" fill="url(#card)" stroke="#ffffff" stroke-opacity="0.08"/>
+      <circle cx="26" cy="21" r="9" fill="url(#img2)" opacity="0.8"/>
+      <rect x="48" y="13" width="200" height="8" rx="4" fill="#ffffff" fill-opacity="0.32"/>
+      <rect x="48" y="27" width="120" height="6" rx="3" fill="#ffffff" fill-opacity="0.14"/>
+    </g>
+
+    <!-- floating lightbox chip -->
+    <g transform="translate(352 92)">
+      <rect width="174" height="44" rx="22" fill="#160f2f" stroke="#f9a8d4" stroke-opacity="0.5"/>
+      <circle cx="24" cy="22" r="10" fill="none" stroke="#ffe08a" stroke-width="2.5"/>
+      <circle cx="24" cy="22" r="4" fill="#ff9bb3"/>
+      <text x="44" y="27" fill="#ffe7ee" font-size="13" font-weight="600">灯箱预览 · 1 / 3</text>
+    </g>
+
+    <!-- floating label -->
+    <g transform="translate(-22 286)">
+      <rect width="118" height="36" rx="18" fill="#1c1238" stroke="#ffffff" stroke-opacity="0.18"/>
+      <circle cx="20" cy="18" r="5" fill="#34d399"/>
+      <text x="34" y="23" fill="#d1fae5" font-size="12" font-weight="600">无缝翻页中…</text>
+    </g>
+  </g>
+</svg>

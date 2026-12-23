@@ -1,6 +1,6 @@
+import './styles/preview.css'
 import { createApp } from 'vue'
 import App from './App.vue'
-import './styles/preview.css'
 
 function main() {
   if (!document.body || document.getElementById('sht-vue-root')) return

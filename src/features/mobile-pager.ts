@@ -86,7 +86,7 @@ export class MobilePager {
     } catch (error) {
       this.failed = true
       this.indicator.textContent = '加载失败，点击重试'
-      console.warn('[98堂] 手机版翻页失败', error)
+      console.warn('[花堂悦览] 手机版翻页失败', error)
     } finally {
       this.loading = false
       this.indicator.disabled = !this.next
