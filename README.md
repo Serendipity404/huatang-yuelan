@@ -6,9 +6,10 @@
 <p align="center">把图文预览、无缝翻页、关键词过滤与手机适配，收进一个安静顺手的浏览器脚本里。</p>
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f9a8d4?style=flat-square" alt="License"></a>
-  <img src="https://img.shields.io/badge/version-1.16.0-c4b5fd?style=flat-square" alt="Version 1.16.0">
+  <img src="https://img.shields.io/badge/version-1.16.1-c4b5fd?style=flat-square" alt="Version 1.16.1">
   <img src="https://img.shields.io/badge/Node.js-24-6ee7b7?style=flat-square" alt="Node.js 24">
   <img src="https://img.shields.io/badge/userscript-Violentmonkey-ffe08a?style=flat-square" alt="Userscript">
+  <a href="https://greasyfork.org/zh-CN/scripts/612498-huatang-yuelan"><img src="https://img.shields.io/badge/Greasy%20Fork-安装-f9a8d4?style=flat-square" alt="Greasy Fork"></a>
 </p>
 <p align="center">
   <img src="assets/hero.svg" alt="花堂悦览：98堂论坛浏览增强脚本" width="100%">
@@ -84,11 +85,16 @@
 
 ## 安装
 
-### 从 Release 安装
+### 从 Greasy Fork 安装（推荐）
 
 1. 在浏览器中安装 [Violentmonkey](https://violentmonkey.github.io/)（桌面版或手机 Firefox 均可）。
-2. 打开项目的 [Releases](https://github.com/Serendipity404/huatang-yuelan/releases) 页面，下载最新的 `.user.js` 构建（仓库更名后的新构建文件名为 `huatang-yuelan.user.js`）。
-3. 在脚本管理器中确认安装，并访问对应论坛页面。
+2. 打开 [Greasy Fork：花堂悦览](https://greasyfork.org/zh-CN/scripts/612498-huatang-yuelan)，点击「安装此脚本」。
+3. 在脚本管理器中确认安装，并访问对应论坛页面。后续版本会在 GitHub Release 发布后自动同步到 Greasy Fork。
+
+### 从 Release 手动安装
+
+1. 打开项目的 [Releases](https://github.com/Serendipity404/huatang-yuelan/releases) 页面，下载最新的 `huatang-yuelan.user.js` 构建。
+2. 在脚本管理器中确认安装，并访问对应论坛页面。
 
 > 如果之前安装过旧版「98堂-预览」或 `98tools.user.js`，请先停用或移除旧脚本，再安装「花堂悦览」，避免重复加载控件。脚本沿用原命名空间与本地存储键名，原有列表偏好和关键词通常会保留。
 
