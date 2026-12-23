@@ -6,7 +6,7 @@
 <p align="center">把图文预览、无缝翻页、关键词过滤与手机适配，收进一个安静顺手的浏览器脚本里。</p>
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f9a8d4?style=flat-square" alt="License"></a>
-  <img src="https://img.shields.io/badge/version-1.15.0-c4b5fd?style=flat-square" alt="Version 1.15.0">
+  <img src="https://img.shields.io/badge/version-1.16.0-c4b5fd?style=flat-square" alt="Version 1.16.0">
   <img src="https://img.shields.io/badge/Node.js-24-6ee7b7?style=flat-square" alt="Node.js 24">
   <img src="https://img.shields.io/badge/userscript-Violentmonkey-ffe08a?style=flat-square" alt="Userscript">
 </p>

@@ -65,7 +65,7 @@ export function makeKeywordControl(nav = false) {
   const box = document.createElement('span'); box.className = 'keyword-filter-container'
   const input = document.createElement('input'); input.type = 'text'; input.placeholder = '添加全站关键词...'; input.title = '多个关键词可用空格或逗号分隔'
   const add = () => { if (addKeywords(input.value).length) input.value = '' }
-  const button = document.createElement('button'); button.type = 'button'; button.textContent = '⚡添加'; button.title = '添加到全站关键词'; button.addEventListener('click', add)
+  const button = document.createElement('button'); button.type = 'button'; button.textContent = '添加'; button.title = '添加到全站关键词'; button.addEventListener('click', add)
   const manage = document.createElement('button'); manage.type = 'button'; manage.textContent = '管理'; manage.title = '管理全站和板块关键词'; manage.addEventListener('click', () => window.dispatchEvent(new Event('sht:keyword-panel')))
   input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add() } })
   box.append(input, button, manage)

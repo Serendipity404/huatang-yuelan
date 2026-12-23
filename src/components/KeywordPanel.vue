@@ -17,7 +17,7 @@ function clear() { if (!words.value.length || !window.confirm(`确定清空${sco
 <template>
   <div class="sht-modal-cover" @click.self="emit('close')">
     <section class="sht-dialog sht-keyword-dialog" role="dialog" aria-label="关键词管理">
-      <header><h3>⚡ 关键词屏蔽管理</h3><button class="sht-close" @click="emit('close')">×</button></header>
+      <header><h3>关键词屏蔽管理</h3><button class="sht-close" @click="emit('close')">×</button></header>
       <label class="sht-keyword-scope">作用范围
         <select v-model="scope">
           <option value="global">全站通用（所有板块及搜索页）</option>
@@ -30,7 +30,7 @@ function clear() { if (!words.value.length || !window.confirm(`确定清空${sco
       <label class="sht-keyword-entry">批量添加关键词
         <textarea v-model="input" rows="3" placeholder="每行一个，也可用空格、逗号分隔" @keydown.ctrl.enter.prevent="add" />
       </label>
-      <button class="sht-primary sht-keyword-add" :disabled="!input.trim()" @click="add">＋ 添加关键词</button>
+      <button class="sht-primary sht-keyword-add" :disabled="!input.trim()" @click="add">添加关键词</button>
       <div class="sht-keyword-list-title"><strong>已保存关键词（{{ words.length }}）</strong><button v-if="words.length" @click="clear">清空当前范围</button></div>
       <div class="sht-keyword-list"><span v-if="!words.length" class="sht-keyword-empty">当前范围暂无关键词</span><span v-for="word in words" :key="word" class="sht-keyword-tag">{{ word }}<button :aria-label="`删除关键词 ${word}`" @click="remove(word)">×</button></span></div>
       <footer><button class="sht-primary" @click="emit('close')">完成</button></footer>
