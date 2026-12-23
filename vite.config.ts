@@ -4,6 +4,7 @@ import vue from '@vitejs/plugin-vue'
 import monkey from 'vite-plugin-monkey'
 
 const projectLicense = readFileSync(new URL('./LICENSE', import.meta.url), 'utf8').trim()
+const projectIcon = `data:image/svg+xml;base64,${Buffer.from(readFileSync(new URL('./assets/icon.svg', import.meta.url), 'utf8').trim()).toString('base64')}`
 const vuePackage = import.meta.resolve('vue/package.json')
 const vueLicense = readFileSync(new URL('./LICENSE', vuePackage), 'utf8').trim()
 
@@ -26,7 +27,7 @@ export default defineConfig({
       // Apply forum filters before first paint. Vue still waits for DOMContentLoaded.
       'run-at': 'document-start',
       match: ['https://*.sehuatang.net/*', 'https://*.sehuatang.org/*'],
-      icon: 'https://raw.githubusercontent.com/Serendipity404/huatang-yuelan/master/assets/icon.svg',
+      icon: projectIcon,
       license: 'MIT',
       $extra: {
         modified: '2026-12-23 Serendipity404 — 项目更名为花堂悦览，更新图标与元数据。',
