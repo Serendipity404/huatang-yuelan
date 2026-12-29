@@ -1,7 +1,45 @@
-import { fetchText } from '../services/fetch'
-import { extractTid } from './read'
-import { nextPage, normalList, pagination, readPage, searchList, titleSelector } from './layout'
-import { setCurrentPage } from './state'
+import { fetchText } from '../services/fetch.ts'
+import { extractTid } from './read.ts'
+import { nextPage, normalList, pagination, readPage, searchList, titleSelector } from './layout.ts'
+import { setCurrentPage } from './state.ts'
+
+function rowThreadId(row: Element) {
+  const link = row.querySelector<HTMLAnchorElement>(titleSelector)
+  return link ? extractTid(link.href) : null
+}
+
+function appendNewRows(source: HTMLElement, list: HTMLElement, requested: string) {
+  const seen = new Set(Array.from(list.children, rowThreadId))
+  // Snapshot the live children before moving them out of the fetched list.
+  for (const row of source.querySelectorAll(':scope > *')) {
+    const tid = rowThreadId(row)
+    if (!tid || seen.has(tid)) continue
+    seen.add(tid)
+    // Parsed documents do not retain the fetched page as their base URL.
+    row.querySelectorAll<HTMLAnchorElement>('a[href]').forEach(link => {
+      const href = link.getAttribute('href')
+      if (href !== null) link.setAttribute('href', new URL(href, requested).href)
+    })
+    list.append(row)
+  }
+}
+
+function replacePagination(doc: Document, list: HTMLElement, requested: string) {
+  const pager = pagination(doc)
+  if (!pager) return
+  pager.querySelectorAll<HTMLAnchorElement>('a[href]').forEach(link => {
+    const href = link.getAttribute('href')
+    if (href !== null && !/^(javascript:|#)/i.test(href)) link.href = new URL(href, requested).href
+  })
+  const oldPager = pagination()
+  if (oldPager) oldPager.replaceWith(pager)
+  else list.after(pager)
+}
+
+function loadedPageNumber(doc: Document, requested: URL) {
+  const page = doc.querySelector('#dumppage, .pg strong') ? readPage(doc) : 0
+  return page || Number(requested.searchParams.get('page'))
+}
 
 export class MobilePager {
   private enabled = false
@@ -14,7 +52,7 @@ export class MobilePager {
     this.consecutive = 0
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 600) void this.loadNext()
   }
-  constructor(private search: boolean, private process: (root: ParentNode) => void | Promise<unknown>) {
+  constructor(private search: boolean, private process: (root: ParentNode) => unknown) {
     this.indicator.type = 'button'
     this.indicator.className = 'sht-loading-indicator sht-mobile-load'
     this.indicator.hidden = true
@@ -56,37 +94,18 @@ export class MobilePager {
       if (!this.enabled) return
       const source = this.list(doc), list = this.list()
       if (!source || !list) throw new Error('未找到帖子列表，请确认登录状态后重试')
-      const seen = new Set([...list.children].map(row => { const a = row.querySelector<HTMLAnchorElement>(titleSelector); return a && extractTid(a.href) }))
-      for (const row of [...source.children]) {
-        const link = row.querySelector<HTMLAnchorElement>(titleSelector), tid = link && extractTid(link.href)
-        if (!tid || seen.has(tid)) continue
-        seen.add(tid)
-        // Parsed documents do not retain the fetched page as their base URL.
-        row.querySelectorAll<HTMLAnchorElement>('a[href]').forEach(a => {
-          a.setAttribute('href', new URL(a.getAttribute('href')!, requested).href)
-        })
-        list.append(row)
-      }
-      const loadedPage = doc.querySelector('#dumppage, .pg strong') ? readPage(doc) : Number(new URL(requested).searchParams.get('page'))
+      appendNewRows(source, list, requested)
+      const loadedPage = loadedPageNumber(doc, new URL(requested))
       const next = nextPage(doc, requested)
-      const newPager = pagination(doc), oldPager = pagination()
-      if (newPager) {
-        newPager.querySelectorAll<HTMLAnchorElement>('a[href]').forEach(a => {
-          const href = a.getAttribute('href')!
-          if (!/^(javascript:|#)/i.test(href)) a.href = new URL(href, requested).href
-        })
-        if (oldPager) oldPager.replaceWith(newPager)
-        else list.after(newPager)
-      }
-      setCurrentPage(loadedPage || Number(new URL(requested).searchParams.get('page')))
+      replacePagination(doc, list, requested)
+      setCurrentPage(loadedPage)
       this.next = next !== requested ? next : ''
       await this.process(list)
       this.indicator.textContent = this.next ? '加载更多' : '已加载全部内容'
-      this.indicator.hidden = !!this.next && this.consecutive < 10
-    } catch (error) {
+      this.indicator.hidden = this.next !== '' && this.consecutive < 10
+    } catch {
       this.failed = true
       this.indicator.textContent = '加载失败，点击重试'
-      console.warn('[花堂悦览] 手机版翻页失败', error)
     } finally {
       this.loading = false
       this.indicator.disabled = !this.next

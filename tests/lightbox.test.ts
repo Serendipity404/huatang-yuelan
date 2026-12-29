@@ -1,3 +1,4 @@
+import { requireFixture } from './require-fixture.ts'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createApp, h, nextTick, reactive, type App } from 'vue'
 import Lightbox from '../src/components/Lightbox.vue'
@@ -22,9 +23,9 @@ beforeEach(() => {
   close = vi.fn<() => void>()
   props = reactive({ images: ['one.jpg', 'two.jpg'], initialIndex: 0, onClose: close })
   app = createApp({ render: () => h(Lightbox, props) }); app.mount(mount); mounted = true
-  box = mount.querySelector('.sht-lightbox')!
-  stage = box.querySelector('.sht-lightbox-stage')!
-  img = box.querySelector('img')!
+  box = requireFixture(mount.querySelector('.sht-lightbox'))
+  stage = requireFixture(box.querySelector('.sht-lightbox-stage'))
+  img = requireFixture(box.querySelector('img'))
   Object.defineProperties(stage, { clientWidth: { configurable: true, value: 300 }, clientHeight: { configurable: true, value: 400 } })
   vi.spyOn(stage, 'getBoundingClientRect').mockReturnValue({ left: 0, top: 0, width: 300, height: 400 } as DOMRect)
   Object.defineProperties(img, { offsetWidth: { value: 300 }, offsetHeight: { value: 200 } })
@@ -86,27 +87,27 @@ it('尺寸变化及图片加载后重新约束位移', async () => {
 })
 it('切图按钮、键盘及滚轮保留切图功能并重置缩放', async () => {
   pinch([[100, 200], [200, 200]], [[50, 200], [250, 200]])
-  const button = box.querySelector<HTMLButtonElement>('.sht-lightbox-next')!
+  const button = requireFixture(box.querySelector<HTMLButtonElement>('.sht-lightbox-next'))
   touch('touchstart', [[10, 10]], undefined, button)
   touch('touchend', [], [[10, 10]], button)
   button.click(); await nextTick()
-  img = box.querySelector('img')!
+  img = requireFixture(box.querySelector('img'))
   await checkTransform('translate(0px, 0px) scale(1)')
   expect(img.getAttribute('src')).toBe('two.jpg')
   document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' })); await nextTick()
-  expect(box.querySelector('img')!.getAttribute('src')).toBe('one.jpg')
+  expect(requireFixture(box.querySelector('img')).getAttribute('src')).toBe('one.jpg')
   const wheel = new WheelEvent('wheel', { deltaY: 100, cancelable: true })
   box.dispatchEvent(wheel); await nextTick()
   expect(wheel.defaultPrevented).toBe(true)
-  expect(box.querySelector('img')!.getAttribute('src')).toBe('two.jpg')
-  box.querySelector<HTMLButtonElement>('.sht-lightbox-close')!.click()
+  expect(requireFixture(box.querySelector('img')).getAttribute('src')).toBe('two.jpg')
+  requireFixture(box.querySelector<HTMLButtonElement>('.sht-lightbox-close')).click()
   expect(close).toHaveBeenCalledOnce()
 })
 it('原始大小横滑切图且不误关闭，新点击可关闭；纵向拖动不切图', async () => {
   vi.useFakeTimers()
   touch('touchstart', [[200, 200]]); touch('touchmove', [[60, 205]])
   touch('touchend', [], [[60, 205]]); await nextTick()
-  img = box.querySelector('img')!
+  img = requireFixture(box.querySelector('img'))
   expect(img.getAttribute('src')).toBe('two.jpg')
   img.click(); expect(close).not.toHaveBeenCalled()
   vi.advanceTimersByTime(401)
@@ -117,7 +118,7 @@ it('原始大小横滑切图且不误关闭，新点击可关闭；纵向拖动�
 it('替换预览输入重置缩放和索引，卸载恢复滚动并移除键盘监听', async () => {
   pinch([[100, 200], [200, 200]], [[50, 200], [250, 200]])
   props.images = ['three.jpg', 'four.jpg']; props.initialIndex = 1
-  await nextTick(); img = box.querySelector('img')!
+  await nextTick(); img = requireFixture(box.querySelector('img'))
   expect(img.getAttribute('src')).toBe('four.jpg')
   await checkTransform('translate(0px, 0px) scale(1)')
   expect(document.body.style.overflow).toBe('hidden')

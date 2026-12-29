@@ -1,3 +1,4 @@
+import { requireFixture } from './require-fixture.ts'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createApp } from 'vue'
 import App from '../src/App.vue'
@@ -89,7 +90,7 @@ it('无缝翻页追加后关闭，跳到当前页并保留原生排序和筛选'
   document.body.insertAdjacentHTML('beforeend', `<div class="pg"><strong>2</strong><a class="nxt" href="${next}">下一页</a></div>`)
   vi.mocked(fetchText).mockResolvedValueOnce('<table id="threadlisttableid"><tbody id="normalthread_3"><tr><th><a class="s xst" href="/thread-3-1-1.html">第三页主题</a></th></tr></tbody></table><div class="pg"><strong>3</strong></div>')
   const { app, assign } = mountForum(view, false)
-  const toggle = document.querySelector<HTMLElement>('.sht-nav-toggle')!
+  const toggle = requireFixture(document.querySelector<HTMLElement>('.sht-nav-toggle'))
   try {
     expect(assign).not.toHaveBeenCalled()
     toggle.click()
@@ -108,12 +109,44 @@ it('无缝翻页追加后关闭，跳到当前页并保留原生排序和筛选'
   }
 })
 
+it('普通版块翻页失败时保留下一页并可滚动重试', async () => {
+  const next = `${forumOrigin}${forumPath}&${defaultSort}&page=2`
+  document.body.insertAdjacentHTML('beforeend', `<div class="pg"><strong>1</strong><a class="nxt" href="${next}">下一页</a></div>`)
+  const error = new Error('network unavailable')
+  vi.mocked(fetchText).mockClear()
+    .mockRejectedValueOnce(error)
+    .mockResolvedValueOnce('<table id="threadlisttableid"><tbody id="normalthread_3"><tr><th><a class="s xst" href="/thread-3-1-1.html">第二页主题</a></th></tr></tbody></table><div class="pg"><strong>2</strong></div>')
+  const { app, assign } = mountForum(`${forumPath}&${defaultSort}`, false)
+  const toggle = document.querySelector<HTMLButtonElement>('.sht-nav-toggle')
+  try {
+    toggle?.click()
+    window.dispatchEvent(new Event('scroll'))
+    const indicator = document.querySelector('.sht-loading-indicator')
+    await vi.waitFor(() => expect(indicator?.textContent).toBe('加载失败，滚动以重试'))
+    expect(indicator?.getAttribute('title')).toBe(error.message)
+    expect(document.querySelector('.pg strong')?.textContent).toBe('1')
+
+    window.dispatchEvent(new Event('scroll'))
+    await vi.waitFor(() => expect(document.querySelector('#normalthread_3')?.getAttribute('data-sht-read-ready')).toBe('1'))
+    expect(fetchText).toHaveBeenCalledTimes(2)
+    expect(fetchText).toHaveBeenNthCalledWith(1, next)
+    expect(fetchText).toHaveBeenNthCalledWith(2, next)
+    expect(document.querySelector('.pg strong')?.textContent).toBe('2')
+    expect(indicator?.textContent).toBe('已加载全部内容')
+    expect(indicator?.hasAttribute('title')).toBe(false)
+  } finally {
+    if (toggle?.getAttribute('aria-pressed') === 'true') toggle.click()
+    app.unmount()
+  }
+  expect(assign).toHaveBeenCalledExactlyOnceWith(next)
+})
+
 it('隐藏置顶并为普通帖建立已读控制', () => { processNormalRows(); expect(document.querySelector('#stickthread_1')?.classList.contains('sht-special-hidden')).toBe(true); expect(document.querySelectorAll('#normalthread_2 .sht-read-icon')).toHaveLength(1) })
-it('板块专用关键词重新处理新增帖子，清空后复原', () => { processNormalRows(); addKeywords('普通','141'); expect(document.querySelector('#normalthread_2')?.classList.contains('sht-keyword-hidden')).toBe(true); const tbody = document.createElement('tbody'); tbody.id='normalthread_3'; tbody.innerHTML='<tr><th><a class="s xst" href="/thread-3-1-1.html">新的普通标题</a></th></tr>'; document.querySelector('table')!.append(tbody); processNormalRows(); expect(tbody.classList.contains('sht-keyword-hidden')).toBe(true); clearKeywords('141'); expect(tbody.classList.contains('sht-keyword-hidden')).toBe(false) })
+it('板块专用关键词重新处理新增帖子，清空后复原', () => { processNormalRows(); addKeywords('普通','141'); expect(document.querySelector('#normalthread_2')?.classList.contains('sht-keyword-hidden')).toBe(true); const tbody = document.createElement('tbody'); tbody.id='normalthread_3'; tbody.innerHTML='<tr><th><a class="s xst" href="/thread-3-1-1.html">新的普通标题</a></th></tr>'; requireFixture(document.querySelector('table')).append(tbody); processNormalRows(); expect(tbody.classList.contains('sht-keyword-hidden')).toBe(true); clearKeywords('141'); expect(tbody.classList.contains('sht-keyword-hidden')).toBe(false) })
 it('桌面脚本工具栏使用原生按钮并响应操作', async () => {
   const { app } = mountForum(`${forumPath}&${defaultSort}`, false)
-  const toggle = document.querySelector<HTMLButtonElement>('button.sht-nav-toggle')!
-  const settings = document.querySelector<HTMLButtonElement>('button.sht-nav-settings')!
+  const toggle = requireFixture(document.querySelector<HTMLButtonElement>('button.sht-nav-toggle'))
+  const settings = requireFixture(document.querySelector<HTMLButtonElement>('button.sht-nav-settings'))
   try {
     expect(toggle.type).toBe('button')
     expect(settings.type).toBe('button')
@@ -128,9 +161,9 @@ it('桌面脚本工具栏使用原生按钮并响应操作', async () => {
 })
 
 it.each([{ isComposing: true }, { keyCode: 229 }])('IME 候选确认不提交全站关键词：%j', composition => {
-  const control = makeKeywordControl(true)
+  const control = makeKeywordControl('navigation')
   document.body.append(control)
-  const input = control.querySelector('input')!
+  const input = requireFixture(control.querySelector('input'))
   input.value = '普通'
   const enter = { key: 'Enter', bubbles: true, cancelable: true }
   input.dispatchEvent(new KeyboardEvent('keydown', { ...enter, ...composition }))
@@ -148,13 +181,13 @@ it('导航栏关键词输入框不被站点隐藏，文字可见且按钮/回车
   style.textContent = `#nv li span{display:none;background:#fff}${navRule}${colorRules}`
   document.head.append(style)
   try {
-    const li = document.createElement('li'), control = makeKeywordControl(true)
-    li.append(control); document.querySelector('#nv ul')!.append(li)
+    const li = document.createElement('li'), control = makeKeywordControl('navigation')
+    li.append(control); requireFixture(document.querySelector('#nv ul')).append(li)
     expect(getComputedStyle(control).display).toBe('inline-flex')
     expect(getComputedStyle(control).backgroundColor).toBe('rgba(76, 14, 5, 0.32)')
     expect(previewCss).toContain('#nv li .sht-keyword-nav:focus-within')
     expect(previewCss).toContain('#nv li .sht-keyword-nav input::placeholder{color:#ffe3d6')
-    const input = control.querySelector('input')!
+    const input = requireFixture(control.querySelector('input'))
     expect(getComputedStyle(input).color).toBe('rgb(255, 255, 255)')
     expect(getComputedStyle(input).backgroundColor).toBe('rgba(0, 0, 0, 0)')
     const searchControl = makeKeywordControl()
@@ -162,7 +195,7 @@ it('导航栏关键词输入框不被站点隐藏，文字可见且按钮/回车
     expect(searchControl.classList.contains('sht-keyword-nav')).toBe(false)
     expect(getComputedStyle(searchControl).backgroundColor).toBe('rgb(255, 255, 255)')
     searchControl.remove()
-    input.value = '普通,新帖'; control.querySelector('button')!.click()
+    input.value = '普通,新帖'; requireFixture(control.querySelector('button')).click()
     expect(document.querySelector('#normalthread_2')?.classList.contains('sht-keyword-hidden')).toBe(true)
     expect(getKeywordLists().global).toEqual(['普通','新帖'])
     expect(input.value).toBe('')

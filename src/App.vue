@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from 'vue'
-import { initRead } from './features/read'
-import { initPageState, initWidthMode } from './features/state'
-import { initNormal } from './features/normal'
-import { defaultForumSortUrl } from './features/forum'
-import { initSearch } from './features/search'
+import { initRead } from './features/read.ts'
+import { initPageState, initWidthMode } from './features/state.ts'
+import { initNormal } from './features/normal.ts'
+import { defaultForumSortUrl } from './features/forum.ts'
+import { initSearch } from './features/search.ts'
 import SettingsPanel from './components/SettingsPanel.vue'
 import FilterPanel from './components/FilterPanel.vue'
 import KeywordPanel from './components/KeywordPanel.vue'
 import TextPreview from './components/TextPreview.vue'
 import Lightbox from './components/Lightbox.vue'
-import { isMobile, normalList, searchList } from './features/layout'
-import type { Attachment } from './services/extract'
+import { isMobile, normalList, searchList } from './features/layout.ts'
+import type { Attachment } from './services/extract.ts'
 const settings = ref(false), filter = ref(false), keywordPanel = ref(false)
 const attachment = ref<Attachment | null>(null)
 const lightbox = ref<{ images: string[]; index: number } | null>(null)
@@ -21,7 +21,7 @@ const viewportUpdate = () => {
   document.documentElement.style.setProperty('--sht-vtop', `${viewport?.offsetTop || 0}px`)
 }
 let previousOverflow = ''
-watch(() => settings.value || filter.value || keywordPanel.value || !!attachment.value, (open, wasOpen) => {
+watch(() => settings.value || filter.value || keywordPanel.value || Boolean(attachment.value), (open, wasOpen) => {
   if (open && !wasOpen) { previousOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden' }
   else if (!open && wasOpen) document.body.style.overflow = previousOverflow
 })

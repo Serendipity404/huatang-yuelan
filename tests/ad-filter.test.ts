@@ -1,3 +1,4 @@
+import { requireFixture } from './require-fixture.ts'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 
@@ -33,7 +34,7 @@ describe('forum ad filtering', () => {
       <tbody id="normalthread_2">${ad}</tbody>
       <tbody><tr><td colspan="5"><div class="show-text2"></div><a>Attachment</a></td></tr></tbody>
     </table>`
-    const table = document.querySelector('table')!
+    const table = requireFixture(document.querySelector('table'))
     table.insertAdjacentHTML('beforeend', `<tbody>${ad}</tbody>`)
     expect(hiddenElements()).toEqual([table.lastElementChild])
   })

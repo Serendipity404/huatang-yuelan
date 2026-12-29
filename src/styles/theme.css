@@ -704,9 +704,9 @@
 }
 
 /* ── Thread preview blocks ──────────────────────────────────── */
-.sht-preview-cell {
-  padding: 12px 16px !important;
-  background: linear-gradient(180deg, #fdf9fc 0%, #f9f3fb 100%) !important;
+#threadlisttableid .sht-preview-cell {
+  padding: 12px 16px;
+  background: linear-gradient(180deg, #fdf9fc 0%, #f9f3fb 100%);
   border-top: 1px solid #f2e4ee;
   border-bottom: 1px solid #f2e4ee;
 }
@@ -955,52 +955,52 @@
 }
 
 #nv li .sht-keyword-nav {
-  background: rgba(255, 255, 255, 0.1) !important;
-  border-color: rgba(255, 224, 138, 0.35) !important;
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 224, 138, 0.35);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.16);
 }
 #nv li .sht-keyword-nav:focus-within {
-  border-color: #ffb3c7 !important;
-  box-shadow: 0 0 0 2px rgba(255, 155, 179, 0.26) !important;
+  border-color: #ffb3c7;
+  box-shadow: 0 0 0 2px rgba(255, 155, 179, 0.26);
 }
 #nv li .sht-keyword-nav input {
-  color: #fff !important;
-  caret-color: #fff !important;
+  color: #fff;
+  caret-color: #fff;
 }
 #nv li .sht-keyword-nav input::placeholder {
-  color: #ffe3d6 !important;
+  color: #ffe3d6;
 }
 #nv li .sht-keyword-nav button {
-  background: var(--sht-gradient) !important;
-  color: #2a1234 !important;
+  background: var(--sht-gradient);
+  color: #2a1234;
 }
 #nv li .sht-keyword-nav button:last-child {
-  background: rgba(255, 255, 255, 0.16) !important;
-  color: #fff !important;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
 }
 #nv li .sht-keyword-nav button:hover {
-  background: var(--sht-gold-gradient) !important;
-  color: #2a1234 !important;
+  background: var(--sht-gold-gradient);
+  color: #2a1234;
 }
 
 /* Desktop nav entries injected by the script */
 #nv li .sht-nav-link {
-  display: inline-flex !important;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
   height: 100%;
-  padding: 0 10px !important;
+  padding: 0 10px;
   border: 0;
   font: inherit;
   cursor: pointer;
-  color: #ffeaf5 !important;
-  background: rgba(255, 255, 255, 0.08) !important;
-  border-radius: 999px !important;
+  color: #ffeaf5;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
   transition: all 0.16s ease;
 }
 #nv li .sht-nav-link:hover {
-  background: rgba(255, 155, 179, 0.24) !important;
-  color: #fff !important;
+  background: rgba(255, 155, 179, 0.24);
+  color: #fff;
 }
 #nv li .sht-nav-link:focus-visible {
   outline: 2px solid #ffe08a;
@@ -1016,8 +1016,8 @@
   background: transparent;
 }
 #nv li.sht-nav-active > .sht-nav-toggle {
-  color: #2a1234 !important;
-  background: var(--sht-gradient) !important;
+  color: #2a1234;
+  background: var(--sht-gradient);
 }
 #nv li.sht-nav-active > .sht-nav-toggle::before {
   border-color: #2a1234;
@@ -1262,7 +1262,7 @@
 }
 .sht-post-read a.s.xst,
 .sht-post-read .xs3 a {
-  color: #a18aad !important;
+  --sht-read-color: #a18aad;
 }
 .sht-mobile .sht-read-icon {
   width: 44px;

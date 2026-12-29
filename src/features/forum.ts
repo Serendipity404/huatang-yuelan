@@ -6,7 +6,7 @@ function forumIdFromQuery(params: URLSearchParams): string | null {
   return params.get('mod') === 'forumdisplay' && fid && /^\d+$/.test(fid) ? fid : null
 }
 
-export function forumIdFromHref(href: string): string | null {
+function forumIdFromHref(href: string): string | null {
   if (!href) return null
   try {
     const url = new URL(href, location.href)
@@ -15,7 +15,13 @@ export function forumIdFromHref(href: string): string | null {
 }
 
 export function defaultForumSortUrl(href: string): URL | null {
-  const url = new URL(href)
+  let url: URL
+  try {
+    url = new URL(href)
+  } catch (error) {
+    if (error instanceof TypeError) return null
+    throw error
+  }
   const params = url.searchParams
   // Let Discuz own explicit views, including filter parameters added by a site theme.
   for (const key of params.keys()) {
@@ -39,7 +45,7 @@ export function defaultForumSortUrl(href: string): URL | null {
 
 export function currentForumId(): string | null { return forumIdFromHref(location.href) }
 export function cardForumId(card: Element): string | null {
-  const cached = (card as HTMLElement).dataset?.shtForumId
+  const cached = card.getAttribute('data-sht-forum-id')
   if (cached && /^\d+$/.test(cached)) return cached
   const link = card.querySelector<HTMLAnchorElement>('a[href*="forum-"],a[href*="mod=forumdisplay"]')
   return forumIdFromHref(link?.getAttribute('href') || '')

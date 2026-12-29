@@ -1,23 +1,33 @@
-import { normalRows, searchRows } from './layout'
-import { keys } from '../services/config'
-import { cardForumId, currentForumId } from './forum'
+import { normalRows, searchRows } from './layout.ts'
+import { keys } from '../services/config.ts'
+import { cardForumId, currentForumId } from './forum.ts'
 
 export interface KeywordLists { global: string[]; forums: Record<string, string[]> }
 const empty = (): KeywordLists => ({ global: [], forums: {} })
 const unique = (items: string[]): string[] => [...new Set(items.map(value => value.trim().toLocaleLowerCase()).filter(Boolean))]
 export function parseKeywords(input: string): string[] { return unique(input.split(/[\s,，、;；]+/)) }
 
+function decodeKeywordArray(values: unknown[]): string[] {
+  return unique(values.filter((value): value is string => typeof value === 'string'))
+}
+
+function decodeKeywordLists(value: unknown): KeywordLists {
+  if (value === null || typeof value !== 'object') return empty()
+  const lists = empty()
+  if ('global' in value && Array.isArray(value.global)) lists.global = decodeKeywordArray(value.global)
+  if ('forums' in value && value.forums && typeof value.forums === 'object') {
+    for (const [fid, keywords] of Object.entries(value.forums)) {
+      if (/^\d+$/.test(fid) && Array.isArray(keywords)) lists.forums[fid] = decodeKeywordArray(keywords)
+    }
+  }
+  return lists
+}
+
 export function getKeywordLists(): KeywordLists {
-  let stored: KeywordLists = empty()
+  let stored = empty()
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(keys.keywordLists) || 'null')
-    if (parsed && typeof parsed === 'object') {
-      const data = parsed as Partial<KeywordLists>
-      stored.global = Array.isArray(data.global) ? unique(data.global.filter((value): value is string => typeof value === 'string')) : []
-      if (data.forums && typeof data.forums === 'object') for (const [fid, values] of Object.entries(data.forums)) {
-        if (/^\d+$/.test(fid) && Array.isArray(values)) stored.forums[fid] = unique(values.filter((value): value is string => typeof value === 'string'))
-      }
-    }
+    stored = decodeKeywordLists(parsed)
   } catch { /* corrupted storage is ignored */ }
   // v1.13.1 and earlier stored a space-separated string for the current tab.
   const legacy = sessionStorage.getItem(keys.keyword)
@@ -61,7 +71,7 @@ export function filterKeywords() {
     if (!search) row.querySelector('.imagePreviewRow')?.classList.toggle('sht-keyword-hidden', matched)
   })
 }
-export function makeKeywordControl(nav = false) {
+export function makeKeywordControl(placement?: 'navigation') {
   const box = document.createElement('span'); box.className = 'keyword-filter-container'
   const input = document.createElement('input'); input.type = 'text'; input.placeholder = '添加全站关键词...'; input.title = '多个关键词可用空格或逗号分隔'
   const add = () => { if (addKeywords(input.value).length) input.value = '' }
@@ -74,6 +84,6 @@ export function makeKeywordControl(nav = false) {
     add()
   })
   box.append(input, button, manage)
-  if (nav) box.classList.add('sht-keyword-nav')
+  if (placement === 'navigation') box.classList.add('sht-keyword-nav')
   return box
 }

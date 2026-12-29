@@ -1,3 +1,4 @@
+import { requireFixture } from './require-fixture.ts'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createApp, nextTick } from 'vue'
 import Lightbox from '../src/components/Lightbox.vue'
@@ -74,11 +75,11 @@ it('手机版操作栏及页码重复初始化只建立一次', () => {
   expect(document.querySelectorAll('#page-number-display')).toHaveLength(1)
 })
 it('触屏 click 标记已读，独立按钮不导航并能取消已读', () => {
-  const row = document.querySelector<HTMLElement>('.n5_htmk')!, link = row.querySelector<HTMLAnchorElement>('a')!
+  const row = requireFixture(document.querySelector<HTMLElement>('.n5_htmk')), link = requireFixture(row.querySelector<HTMLAnchorElement>('a'))
   link.addEventListener('click', event => event.preventDefault())
   decorateRead(link, row); link.click()
   expect(isRead('901')).toBe(true)
-  row.querySelector<HTMLButtonElement>('.sht-read-icon')!.click()
+  requireFixture(row.querySelector<HTMLButtonElement>('.sht-read-icon')).click()
   expect(isRead('901')).toBe(false)
   expect(row.classList.contains('sht-post-read')).toBe(false)
 })
@@ -88,7 +89,7 @@ it('搜索使用自然滚动并从预览补全板块，应用板块关键词和�
   vi.mocked(getPreview).mockResolvedValue({ ...empty, forumId: '36' })
   addKeywords('普通', '36')
   applyStickyLayout(); await processSearchCards()
-  const row = document.querySelector<HTMLElement>('li')!
+  const row = requireFixture(document.querySelector<HTMLElement>('li'))
   expect(document.querySelector('#sticky-scroll-container')).toBeNull()
   expect(row.dataset.shtForumId).toBe('36')
   expect(row.classList.contains('sht-keyword-hidden')).toBe(true)
@@ -100,16 +101,16 @@ it('页码支持点击提交和取消，无效页码不导航', () => {
   const assign = vi.fn(), url = new URL(location.href)
   vi.stubGlobal('location', { href: url.href, pathname: url.pathname, search: url.search, assign })
   initPageState(); setCurrentPage(5)
-  const button = document.querySelector<HTMLButtonElement>('#page-number-display>button')!
+  const button = requireFixture(document.querySelector<HTMLButtonElement>('#page-number-display>button'))
   expect(button.textContent).toContain('5')
   button.click()
-  const form = document.querySelector<HTMLFormElement>('#page-number-display form')!, input = form.querySelector('input')!
+  const form = requireFixture(document.querySelector<HTMLFormElement>('#page-number-display form')), input = requireFixture(form.querySelector('input'))
   input.value = '0'; form.dispatchEvent(new Event('submit', { cancelable: true }))
   expect(input.getAttribute('aria-invalid')).toBe('true'); expect(assign).not.toHaveBeenCalled()
   input.value = '8'; form.dispatchEvent(new Event('submit', { cancelable: true }))
   expect(new URL(assign.mock.calls[0][0]).searchParams.get('mobile')).toBe('2')
   expect(new URL(assign.mock.calls[0][0]).searchParams.get('page')).toBe('8')
-  form.querySelector<HTMLButtonElement>('button[type=button]')!.click()
+  requireFixture(form.querySelector<HTMLButtonElement>('button[type=button]')).click()
   expect(form.hidden).toBe(true)
 })
 it('翻页按主题 ID 去重，更新页码，在末页停止请求', async () => {
@@ -133,7 +134,7 @@ it('网络失败提供点击重试，重复搜索结果不追加', async () => {
   vi.mocked(fetchText).mockRejectedValueOnce(new Error('offline')).mockResolvedValue(list([1000, 1010]) + '<div class="pg"><strong>2</strong></div>')
   const p = new MobilePager(true, vi.fn())
   p.enable(); await p.loadNext()
-  const retry = document.querySelector<HTMLButtonElement>('.sht-mobile-load')!
+  const retry = requireFixture(document.querySelector<HTMLButtonElement>('.sht-mobile-load'))
   expect(retry.textContent).toContain('点击重试'); expect(retry.hidden).toBe(false)
   retry.click(); await vi.waitFor(() => expect(document.querySelectorAll('.n5_ssnrys li')).toHaveLength(11))
   expect(fetchText).toHaveBeenCalledTimes(2); p.disable()
@@ -143,7 +144,7 @@ it('灯箱单指横滑切图，多指手势不切换，关闭恢复滚动', asyn
   document.body.style.overflow = 'auto'
   const close = vi.fn(), app = createApp(Lightbox, { images: ['one.jpg', 'two.jpg'], initialIndex: 0, onClose: close })
   app.mount(mount)
-  const box = mount.querySelector('.sht-lightbox')!
+  const box = requireFixture(mount.querySelector('.sht-lightbox'))
   const touch = (type: string, touches: { clientX: number; clientY: number }[]) => {
     const event = new Event(type)
     Object.defineProperties(event, { touches: { value: type === 'touchend' ? [] : touches }, changedTouches: { value: touches } })
@@ -160,11 +161,13 @@ it('全部帖子被关键词过滤时最多连续补十页，仍可点击继续�
   vi.useFakeTimers()
   document.body.innerHTML = normal([])
   vi.mocked(fetchText).mockImplementation(async url => normal([2000 + Number(new URL(url).searchParams.get('page'))], Number(new URL(url).searchParams.get('page'))))
-  const p = new MobilePager(false, root => { root.querySelectorAll('.n5_htmk').forEach(row => row.classList.add('sht-keyword-hidden')) })
+  const p = new MobilePager(false, root => {
+    for (const row of root.querySelectorAll('.n5_htmk')) row.classList.add('sht-keyword-hidden')
+  })
   p.enable()
   await vi.runAllTimersAsync()
   expect(fetchText).toHaveBeenCalledTimes(10)
-  const more = document.querySelector<HTMLButtonElement>('.sht-mobile-load')!
+  const more = requireFixture(document.querySelector<HTMLButtonElement>('.sht-mobile-load'))
   expect(more.hidden).toBe(false); expect(more.disabled).toBe(false)
   p.disable()
 })
@@ -172,8 +175,8 @@ it('替换分页后原生页码选择器仍能跳页并保留 mobile=2', () => {
   const assign = vi.fn(), url = new URL(location.href)
   vi.stubGlobal('location', { href: url.href, pathname: url.pathname, search: url.search, assign })
   initPageState()
-  document.querySelector('.page')!.outerHTML = pager(7)
-  document.querySelector<HTMLSelectElement>('#dumppage')!.dispatchEvent(new Event('change', { bubbles: true }))
+  requireFixture(document.querySelector('.page')).outerHTML = pager(7)
+  requireFixture(document.querySelector<HTMLSelectElement>('#dumppage')).dispatchEvent(new Event('change', { bubbles: true }))
   expect(new URL(assign.mock.calls[0][0]).searchParams.get('page')).toBe('7')
   expect(new URL(assign.mock.calls[0][0]).searchParams.get('mobile')).toBe('2')
 })
@@ -184,10 +187,10 @@ it('矮横屏将页码放进操作栏，恢复竖屏后浮动显示，编辑值�
   document.body.append(controls)
   vi.stubGlobal('innerHeight', 286)
   initPageState()
-  const display = document.getElementById('page-number-display')!
+  const display = requireFixture(document.getElementById('page-number-display'))
   expect(display.parentElement).toBe(controls)
-  display.querySelector<HTMLButtonElement>('button')!.click()
-  const input = display.querySelector('input')!
+  requireFixture(display.querySelector<HTMLButtonElement>('button')).click()
+  const input = requireFixture(display.querySelector('input'))
   input.value = '12'
   vi.stubGlobal('innerHeight', 770)
   window.dispatchEvent(new Event('resize'))

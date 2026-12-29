@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import monkey from 'vite-plugin-monkey'
+import project from './package.json' with { type: 'json' }
 
 const projectLicense = readFileSync(new URL('./LICENSE', import.meta.url), 'utf8').trim()
 const projectIcon = `data:image/svg+xml;base64,${Buffer.from(readFileSync(new URL('./assets/icon.svg', import.meta.url), 'utf8').trim()).toString('base64')}`
@@ -23,14 +24,14 @@ export default defineConfig({
       namespace: 'https://github.com/Serendipity404',
       author: 'Serendipity404',
       description: '98堂[原色花堂]浏览增强：图片与附件预览、无缝翻页、搜索优化、关键词与板块过滤',
-      version: '1.16.2',
+      version: project.version,
       // Apply forum filters before first paint. Vue still waits for DOMContentLoaded.
       'run-at': 'document-start',
       match: ['https://*.sehuatang.net/*', 'https://*.sehuatang.org/*'],
       icon: projectIcon,
       license: 'MIT',
       $extra: {
-        modified: '2026-12-29 Serendipity404 — 修复版块排序被覆盖，改进工具栏、输入法和请求超时。',
+        modified: '2026-12-29 Serendipity404 — 改进分页重试、弹窗键盘操作和发布流程。',
       },
       grant: ['GM_getValue', 'GM_setValue', 'GM_xmlhttpRequest'],
       connect: ['sehuatang.net', 'sehuatang.org', '*'],

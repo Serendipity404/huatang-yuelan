@@ -1,3 +1,4 @@
+import { requireFixture } from './require-fixture.ts'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createApp, nextTick } from 'vue'
 import SettingsPanel from '../src/components/SettingsPanel.vue'
@@ -50,7 +51,7 @@ it.each([false, true])('关闭后普通列表无空白预览，追加帖子同�
   document.body.innerHTML = mobile ? `<div class="threadlist n5-ztlb">${row(1)}</div>` : `<table id="threadlisttableid">${row(1)}</table>`
   processNormalRows()
   await vi.waitFor(() => expect(getPreview).toHaveBeenCalledTimes(1))
-  document.querySelector('.threadlist, #threadlisttableid')!.insertAdjacentHTML('beforeend', row(2))
+  requireFixture(document.querySelector('.threadlist, #threadlisttableid')).insertAdjacentHTML('beforeend', row(2))
   processNormalRows()
   await vi.waitFor(() => expect(getPreview).toHaveBeenCalledTimes(2))
   expect(document.querySelector('.imagePreviewRow,.sht-mobile-preview')).toBeNull()
@@ -77,14 +78,14 @@ it('设置取消不保存，保存开关刷新生效且禁用张数选择', asyn
   const reload = vi.fn(); vi.stubGlobal('location', { reload })
   const close = vi.fn(), app = createApp(SettingsPanel, { onClose: close }); app.mount(mount)
   try {
-    const checkbox = mount.querySelector<HTMLInputElement>('#sht-image-preview')!
+    const checkbox = requireFixture(mount.querySelector<HTMLInputElement>('#sht-image-preview'))
     expect(checkbox.checked).toBe(true)
     checkbox.click(); await nextTick()
     expect([...mount.querySelectorAll<HTMLInputElement>('input[type=radio]')].slice(0, 3).every(input => input.disabled)).toBe(true)
-    mount.querySelector<HTMLButtonElement>('footer button:last-child')!.click()
+    requireFixture(mount.querySelector<HTMLButtonElement>('footer button:last-child')).click()
     expect(getSettings().imagePreviewEnabled).toBe(true)
     expect(reload).not.toHaveBeenCalled()
-    mount.querySelector<HTMLButtonElement>('footer .sht-primary')!.click()
+    requireFixture(mount.querySelector<HTMLButtonElement>('footer .sht-primary')).click()
     expect(getSettings().imagePreviewEnabled).toBe(false)
     expect(getSettings().maxPreviewImages).toBe(4)
     expect(reload).toHaveBeenCalledOnce()
@@ -97,7 +98,7 @@ it('桌面搜索提供脚本设置入口', () => {
   const open = vi.fn(); window.addEventListener('sht:settings', open)
   try {
     initSearch()
-    const button = [...document.querySelectorAll<HTMLButtonElement>('.sht-search-controls button')].find(button => button.textContent === '脚本设置')!
+    const button = requireFixture([...document.querySelectorAll<HTMLButtonElement>('.sht-search-controls button')].find(button => button.textContent === '脚本设置'))
     expect(button).toBeTruthy(); button.click(); expect(open).toHaveBeenCalledOnce()
   } finally { window.removeEventListener('sht:settings', open) }
 })

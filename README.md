@@ -1,23 +1,24 @@
-<p align="center">
-  <img src="assets/icon.svg" width="104" alt="花堂悦览图标">
-</p>
-<h1 align="center">花堂悦览</h1>
-<p align="center"><strong>98堂（原色花堂）论坛浏览增强脚本</strong></p>
-<p align="center">把图文预览、无缝翻页、关键词过滤与手机适配，收进一个安静顺手的浏览器脚本里。</p>
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f9a8d4?style=flat-square" alt="License"></a>
-  <img src="https://img.shields.io/badge/version-1.16.2-c4b5fd?style=flat-square" alt="Version 1.16.2">
-  <img src="https://img.shields.io/badge/Node.js-24-6ee7b7?style=flat-square" alt="Node.js 24">
-  <img src="https://img.shields.io/badge/userscript-Violentmonkey-ffe08a?style=flat-square" alt="Userscript">
-  <a href="https://greasyfork.org/zh-CN/scripts/612498-huatang-yuelan"><img src="https://img.shields.io/badge/Greasy%20Fork-安装-f9a8d4?style=flat-square" alt="Greasy Fork"></a>
-</p>
-<p align="center">
-  <img src="assets/hero.svg" alt="花堂悦览：98堂论坛浏览增强脚本" width="100%">
-</p>
+# 花堂悦览
+
+![花堂悦览图标](assets/icon.svg)
+
+98堂（原色花堂）论坛浏览增强脚本
+
+把图文预览、无缝翻页、关键词过滤与手机适配，收进一个安静顺手的浏览器脚本里。
+
+[![License][license-badge]](LICENSE)
+![Version 1.16.2][version-badge]
+![Node.js 24][node-badge]
+![Userscript][userscript-badge]
+[![Greasy Fork][greasy-fork-badge]][greasy-fork]
+
+![花堂悦览：98堂论坛浏览增强脚本](assets/hero.svg)
 
 ## 简介
 
-**花堂悦览** 是一个面向 98堂 Discuz 论坛的用户脚本，由 **Serendipity404** 维护。它适用于 `*.sehuatang.net` 与 `*.sehuatang.org` 的普通版块、搜索结果页和原生手机版（`mobile=2`），在尽量不打扰原站布局的前提下，补上更顺手的浏览体验：
+**花堂悦览** 是一个面向 98堂 Discuz 论坛的用户脚本，由 **Serendipity404** 维护。
+它适用于 `*.sehuatang.net` 与 `*.sehuatang.org` 的普通版块、搜索结果页和原生手机版
+（`mobile=2`），在尽量不打扰原站布局的前提下，补上更顺手的浏览体验：
 
 - 列表里直接预览首帖图片、附件和 TXT 文本，点击即可进入灯箱；
 - 滚动到底自动续页，并处理重复帖子与已读状态；
@@ -29,24 +30,13 @@
 
 ## 界面与功能
 
-<table>
-  <tr>
-    <td width="50%">
-      <img src="assets/preview.svg" alt="图文预览与灯箱" width="100%">
-    </td>
-    <td width="50%">
-      <img src="assets/scroll.svg" alt="无缝翻页与页码直达" width="100%">
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <img src="assets/filter.svg" alt="关键词与板块过滤" width="100%">
-    </td>
-    <td>
-      <img src="assets/mobile.svg" alt="原生手机版适配" width="100%">
-    </td>
-  </tr>
-</table>
+![图文预览与灯箱](assets/preview.svg)
+
+![无缝翻页与页码直达](assets/scroll.svg)
+
+![关键词与板块过滤](assets/filter.svg)
+
+![原生手机版适配](assets/mobile.svg)
 
 ### 图文预览与灯箱
 
@@ -88,12 +78,12 @@
 ### 从 Greasy Fork 安装（推荐）
 
 1. 在浏览器中安装 [Violentmonkey](https://violentmonkey.github.io/)（桌面版或手机 Firefox 均可）。
-2. 打开 [Greasy Fork：花堂悦览](https://greasyfork.org/zh-CN/scripts/612498-huatang-yuelan)，点击「安装此脚本」。
+2. 打开 [Greasy Fork：花堂悦览][greasy-fork]，点击「安装此脚本」。
 3. 在脚本管理器中确认安装，并访问对应论坛页面。后续版本会在 GitHub Release 发布后自动同步到 Greasy Fork。
 
 ### 从 Release 手动安装
 
-1. 打开项目的 [Releases](https://github.com/Serendipity404/huatang-yuelan/releases) 页面，下载最新的 `huatang-yuelan.user.js` 构建。
+1. 打开项目的 [Releases][release-page] 页面，下载最新的 `huatang-yuelan.user.js` 构建。
 2. 在脚本管理器中确认安装，并访问对应论坛页面。
 
 > 如果之前安装过旧版「98堂-预览」或 `98tools.user.js`，请先停用或移除旧脚本，再安装「花堂悦览」，避免重复加载控件。脚本沿用原命名空间与本地存储键名，原有列表偏好和关键词通常会保留。
@@ -108,7 +98,8 @@ npm test
 npm run build
 ```
 
-构建会生成 `dist/huatang-yuelan.user.js`。在项目根目录启动本地 HTTP 服务，并在同一台设备的浏览器访问 `http://127.0.0.1:8765/`，点击 `huatang-yuelan.user.js` 并确认安装（需要 Python 3）：
+构建会生成 `dist/huatang-yuelan.user.js`。在项目根目录启动本地 HTTP 服务（需要 Python 3）。
+在同一台设备的浏览器访问 `http://127.0.0.1:8765/`，点击 `huatang-yuelan.user.js` 并确认安装：
 
 ```bash
 python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
@@ -116,13 +107,17 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 
 ### 手机 Firefox
 
-在手机 Firefox 中安装 Violentmonkey。如果电脑上已有 Android Platform Tools，可开启并授权 USB 调试，通过 USB 复用电脑上的 HTTP 服务：
+在手机 Firefox 中安装 Violentmonkey。如果电脑上已有 Android Platform Tools，
+可开启并授权 USB 调试，通过 USB 复用电脑上的 HTTP 服务：
 
 ```bash
 adb reverse tcp:8765 tcp:8765
 ```
 
-安装完成后可关闭 HTTP 服务，并执行 `adb reverse --remove tcp:8765`。完整真机场景见 [手机 Firefox 验证记录](docs/mobile-firefox-validation.md)。
+安装完成后可关闭 HTTP 服务，并执行 `adb reverse --remove tcp:8765`。
+
+1.15.0 版曾在 Android 手机的 Firefox 中实测预览、翻页、关键词与板块过滤、已读标记、
+页码跳转、设置保存、灯箱横滑、TXT 预览，以及竖屏、横屏和软键盘下的布局。
 
 ## 使用
 
@@ -166,7 +161,7 @@ npm run dev   # 启动开发服务器
 
 ```text
 ├── assets/            # 图标与 README 插图（SVG）
-├── docs/              # 真机验证记录
+├── docs/              # 本地真机验证记录（不随仓库发布）
 ├── plans/             # 功能设计与发布准备记录
 ├── src/
 │   ├── components/    # 设置、过滤、关键词、灯箱与文本预览界面
@@ -183,3 +178,11 @@ npm run dev   # 启动开发服务器
 本项目采用 [MIT 许可证](LICENSE)。
 
 维护者：**Serendipity404**
+
+[license-badge]: https://img.shields.io/badge/license-MIT-f9a8d4?style=flat-square
+[version-badge]: https://img.shields.io/badge/version-1.16.2-c4b5fd?style=flat-square
+[node-badge]: https://img.shields.io/badge/Node.js-24-6ee7b7?style=flat-square
+[userscript-badge]: https://img.shields.io/badge/userscript-Violentmonkey-ffe08a?style=flat-square
+[greasy-fork-badge]: https://img.shields.io/badge/Greasy%20Fork-安装-f9a8d4?style=flat-square
+[greasy-fork]: https://greasyfork.org/zh-CN/scripts/612498-huatang-yuelan
+[release-page]: https://github.com/Serendipity404/huatang-yuelan/releases

@@ -1,3 +1,4 @@
+import { requireFixture } from './require-fixture.ts'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { initPageState, setCurrentPage } from '../src/features/state'
 
@@ -14,7 +15,7 @@ function setup(url: string) {
   const assign = vi.fn(), parsed = new URL(url, 'https://sehuatang.org')
   vi.stubGlobal('location', { href: parsed.href, pathname: parsed.pathname, search: parsed.search, assign })
   initPageState()
-  return { assign, display: document.getElementById('page-number-display')!, button: document.querySelector('#page-number-display button') as HTMLButtonElement, input: document.querySelector('#page-number-display input') as HTMLInputElement }
+  return { assign, display: requireFixture(document.getElementById('page-number-display')), button: document.querySelector('#page-number-display button') as HTMLButtonElement, input: document.querySelector('#page-number-display input') as HTMLInputElement }
 }
 
 it('浮动页码是可用键盘激活的原生按钮，输入默认值随无缝加载更新', () => {
@@ -90,15 +91,24 @@ it.each([{ isComposing: true }, { keyCode: 229 }])('IME 候选确认不提交桌
   expect(assign).toHaveBeenCalledExactlyOnceWith('https://sehuatang.org/forum.php?mod=forumdisplay&fid=141&orderby=replies&page=12')
 })
 
+it.each([
+  ['/search.php?page=3', '/search.php', ''],
+  ['/search.php?kw=%E7%94%B2%20%E4%B9%99&page=3&page=4&orderby=dateline', '/search.php?kw=%E7%94%B2+%E4%B9%99&orderby=dateline', '甲 乙'],
+])('保存搜索位置时移除页码并保留筛选参数：%s', (source, baseUrl, keyword) => {
+  setup(source)
+  setCurrentPage(8)
+  expect(localStorage.getItem('lastSearchState')).toBe(JSON.stringify({ keyword, page: '8', baseUrl }))
+})
+
 it('继续沿用返回顶部控件的显示条件', () => {
   const { display } = setup('/search.php?searchid=123')
-  document.getElementById('scrolltop')!.style.visibility = 'hidden'
+  requireFixture(document.getElementById('scrolltop')).style.visibility = 'hidden'
   setCurrentPage(4)
   expect(display.hidden).toBe(true)
 })
 
 it('页码和原有按钮组成同宽工具栏，编辑及换页后位置不变', () => {
-  const top = document.getElementById('scrolltop')!
+  const top = requireFixture(document.getElementById('scrolltop'))
   top.innerHTML = '<span><a href="/forum.php" class="returnboard"><b>返回版块</b></a></span>'
   const content = document.createElement('div')
   content.id = 'wp'
@@ -128,6 +138,6 @@ it('窄窗口中工具栏留在视口范围内', () => {
   document.body.append(content)
   vi.spyOn(content, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1024, 900))
   setup('/forum.php?mod=forumdisplay&fid=141&page=12')
-  const top = document.getElementById('scrolltop')!
+  const top = requireFixture(document.getElementById('scrolltop'))
   expect(top.style.getPropertyValue('--sht-toolbar-left')).toBe(`${window.innerWidth - 72 - 8}px`)
 })

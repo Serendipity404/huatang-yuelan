@@ -1,0 +1,6 @@
+{
+  "project": ["src/**/*.{ts,vue}!", "vite.config.ts!", "vitest.config.ts", "tests/**/*.ts"],
+  "paths": {
+    "$": ["./node_modules/vite-plugin-monkey/dist/client/index.d.ts"]
+  }
+}

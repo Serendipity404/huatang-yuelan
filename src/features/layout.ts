@@ -2,7 +2,7 @@ export const normalRows = '#threadlisttableid tbody[id^="normalthread_"], .threa
 export const searchRows = '#threadlist > ul > li.pbw, .n5_ssnrys > ul > li'
 export const titleSelector = 'a.s.xst, .xs3 a[href*="thread"], .n5_htnrbt a, :scope > a[href*="mod=viewthread"], :scope > a[href*="thread-"]'
 export function isMobile(doc: ParentNode = document) {
-  return !!doc.querySelector('.n5_tbys, .n5_ssnrys, .threadlist.n5-ztlb')
+  return doc.querySelector('.n5_tbys, .n5_ssnrys, .threadlist.n5-ztlb') !== null
 }
 export function normalList(doc: ParentNode = document) { return doc.querySelector<HTMLElement>('#threadlisttableid, .threadlist.n5-ztlb') }
 export function searchList(doc: ParentNode = document) { return doc.querySelector<HTMLElement>('#threadlist > ul, .n5_ssnrys > ul') }
@@ -21,7 +21,12 @@ export function nextPage(doc: ParentNode = document, base = location.href) {
   return url.href
 }
 export function pageUrl(target: number, base = location.href) {
-  const url = new URL(base)
+  let url: URL
+  try {
+    url = new URL(base)
+  } catch (cause) {
+    throw new TypeError('无法解析原始分页地址', { cause })
+  }
   if (/\/forum-\d+-\d+\.html$/.test(url.pathname)) {
     url.pathname = url.pathname.replace(/-\d+\.html$/, `-${target}.html`)
     url.searchParams.delete('page')

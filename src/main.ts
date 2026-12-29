@@ -4,7 +4,7 @@ import { createApp } from 'vue'
 import App from './App.vue'
 
 function main() {
-  if (!document.body || document.getElementById('sht-vue-root')) return
+  if (!document.body || document.querySelector('#sht-vue-root')) return
   const root = document.createElement('div')
   root.id = 'sht-vue-root'
   document.body.append(root)

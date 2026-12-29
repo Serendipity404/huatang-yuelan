@@ -1,3 +1,4 @@
+import { requireFixture } from './require-fixture.ts'
 import { beforeEach, expect, it } from 'vitest'
 import { createApp, h, nextTick } from 'vue'
 import KeywordPanel from '../src/components/KeywordPanel.vue'
@@ -10,7 +11,7 @@ it('批量解析去重、大小写不敏感，全站和板块按 OR 匹配且持
   addKeywords('苹果'); addKeywords('香蕉,草莓','141')
   expect(document.querySelector('#normalthread_1')?.classList.contains('sht-keyword-hidden')).toBe(true)
   expect(document.querySelector('#normalthread_2')?.classList.contains('sht-keyword-hidden')).toBe(true)
-  expect(JSON.parse(localStorage.getItem(keys.keywordLists)!)).toEqual({ global:['苹果'], forums:{ '141':['香蕉','草莓'] } })
+  expect(JSON.parse(requireFixture(localStorage.getItem(keys.keywordLists)))).toEqual({ global:['苹果'], forums:{ '141':['香蕉','草莓'] } })
   document.querySelector('#normalthread_1')?.classList.remove('sht-keyword-hidden')
   filterKeywords() // simulates another page load after localStorage has been saved
   expect(document.querySelector('#normalthread_1')?.classList.contains('sht-keyword-hidden')).toBe(true)
@@ -36,6 +37,14 @@ it('迁移旧会话关键词一次，删除后不会反复导入', () => {
   removeKeyword('旧词')
   expect(getKeywordLists().global).toEqual(['新词'])
 })
+it('载入历史关键词时保留有效的全站和板块词', () => {
+  localStorage.setItem(keys.keywordLists, JSON.stringify({
+    global: [' Apple ', 3, 'apple'],
+    forums: { '141': [' 甲 ', null], '95': '乙', invalid: ['丙'] },
+  }))
+  expect(getKeywordLists()).toEqual({ global: ['apple'], forums: { '141': ['甲'] } })
+})
+
 it('搜索结果仅应用全站词与自身板块词，缺失板块不误屏蔽', () => {
   history.replaceState(null,'','/search.php')
   document.body.innerHTML = '<div id="threadlist"><ul><li class="pbw" id="c141">香蕉 <a href="forum.php?mod=forumdisplay&fid=141">网友原创区</a></li><li class="pbw" id="c95">香蕉 <a href="forum-95-1.html">综合讨论区</a></li><li class="pbw" id="unknown">香蕉</li><li class="pbw" id="global">苹果</li></ul></div>'
@@ -44,20 +53,20 @@ it('搜索结果仅应用全站词与自身板块词，缺失板块不误屏蔽'
   expect(document.querySelector('#c95')?.classList.contains('sht-keyword-hidden')).toBe(false)
   expect(document.querySelector('#unknown')?.classList.contains('sht-keyword-hidden')).toBe(false)
   expect(document.querySelector('#global')?.classList.contains('sht-keyword-hidden')).toBe(true)
-  const added = document.createElement('li'); added.className = 'pbw'; added.textContent = '香蕉'; added.innerHTML += ' <a href="forum.php?mod=forumdisplay&fid=141">网友原创区</a>'; document.querySelector('#threadlist ul')!.append(added)
+  const added = document.createElement('li'); added.className = 'pbw'; added.textContent = '香蕉'; added.innerHTML += ' <a href="forum.php?mod=forumdisplay&fid=141">网友原创区</a>'; requireFixture(document.querySelector('#threadlist ul')).append(added)
   filterKeywords(); expect(added.classList.contains('sht-keyword-hidden')).toBe(true)
 })
 it('Vue 管理面板支持选板块、批量添加与单项删除', async () => {
   const root = document.createElement('div'); document.body.append(root)
   const app = createApp({ render: () => h(KeywordPanel) }); app.mount(root)
   try {
-    const select = root.querySelector('select')!, textarea = root.querySelector('textarea')!
+    const select = requireFixture(root.querySelector('select')), textarea = requireFixture(root.querySelector('textarea'))
     select.value = '141'; select.dispatchEvent(new Event('change')); await nextTick()
     textarea.value = '甲，乙'; textarea.dispatchEvent(new Event('input')); await nextTick()
-    root.querySelector<HTMLButtonElement>('.sht-keyword-add')!.click(); await nextTick()
+    requireFixture(root.querySelector<HTMLButtonElement>('.sht-keyword-add')).click(); await nextTick()
     expect(getKeywordLists().forums['141']).toEqual(['甲','乙'])
     expect(root.querySelectorAll('.sht-keyword-tag')).toHaveLength(2)
-    root.querySelector<HTMLButtonElement>('[aria-label="删除关键词 甲"]')!.click(); await nextTick()
+    requireFixture(root.querySelector<HTMLButtonElement>('[aria-label="删除关键词 甲"]')).click(); await nextTick()
     expect(getKeywordLists().forums['141']).toEqual(['乙'])
   } finally { app.unmount(); root.remove() }
 })
