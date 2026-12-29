@@ -955,6 +955,8 @@
 }
 
 #nv li .sht-keyword-nav {
+  gap: 4px;
+  padding: 2px 4px;
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 224, 138, 0.35);
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.16);
@@ -964,6 +966,8 @@
   box-shadow: 0 0 0 2px rgba(255, 155, 179, 0.26);
 }
 #nv li .sht-keyword-nav input {
+  width: 92px;
+  padding: 3px 6px;
   color: #fff;
   caret-color: #fff;
 }
@@ -971,6 +975,7 @@
   color: #ffe3d6;
 }
 #nv li .sht-keyword-nav button {
+  padding: 4px 7px;
   background: var(--sht-gradient);
   color: #2a1234;
 }

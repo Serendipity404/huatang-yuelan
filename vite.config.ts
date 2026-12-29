@@ -31,7 +31,7 @@ export default defineConfig({
       icon: projectIcon,
       license: 'MIT',
       $extra: {
-        modified: '2026-12-29 Serendipity404 — 改进分页重试、弹窗键盘操作和发布流程。',
+        modified: '2026-12-29 Serendipity404 — 修复登录后导航栏过滤控件被挤出隐藏。',
       },
       grant: ['GM_getValue', 'GM_setValue', 'GM_xmlhttpRequest'],
       connect: ['sehuatang.net', 'sehuatang.org', '*'],

@@ -7,7 +7,7 @@
 把图文预览、无缝翻页、关键词过滤与手机适配，收进一个安静顺手的浏览器脚本里。
 
 [![License][license-badge]](LICENSE)
-![Version 1.16.3][version-badge]
+![Version 1.16.4][version-badge]
 ![Node.js 24][node-badge]
 ![Userscript][userscript-badge]
 [![Greasy Fork][greasy-fork-badge]][greasy-fork]
@@ -180,7 +180,7 @@ npm run dev   # 启动开发服务器
 维护者：**Serendipity404**
 
 [license-badge]: https://img.shields.io/badge/license-MIT-f9a8d4?style=flat-square
-[version-badge]: https://img.shields.io/badge/version-1.16.3-c4b5fd?style=flat-square
+[version-badge]: https://img.shields.io/badge/version-1.16.4-c4b5fd?style=flat-square
 [node-badge]: https://img.shields.io/badge/Node.js-24-6ee7b7?style=flat-square
 [userscript-badge]: https://img.shields.io/badge/userscript-Violentmonkey-ffe08a?style=flat-square
 [greasy-fork-badge]: https://img.shields.io/badge/Greasy%20Fork-安装-f9a8d4?style=flat-square
