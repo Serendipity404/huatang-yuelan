@@ -2,7 +2,8 @@
 import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { initRead } from './features/read'
 import { initPageState, initWidthMode } from './features/state'
-import { initNormal, redirectTimeSort } from './features/normal'
+import { initNormal } from './features/normal'
+import { defaultForumSortUrl } from './features/forum'
 import { initSearch } from './features/search'
 import SettingsPanel from './components/SettingsPanel.vue'
 import FilterPanel from './components/FilterPanel.vue'
@@ -42,8 +43,18 @@ onMounted(() => {
   window.addEventListener('sht:lightbox', openLightbox)
   initRead()
   initWidthMode()
-  if (location.pathname.endsWith('search.php') && searchList()) { initPageState(); initSearch() }
-  else if (normalList() && !redirectTimeSort()) { initPageState(); initNormal() }
+  if (location.pathname.endsWith('search.php') && searchList()) {
+    initPageState()
+    initSearch()
+  } else if (normalList()) {
+    const defaultSort = defaultForumSortUrl(location.href)
+    if (defaultSort) {
+      location.replace(defaultSort.href)
+      return
+    }
+    initPageState()
+    initNormal()
+  }
 })
 onUnmounted(() => { window.visualViewport?.removeEventListener('resize', viewportUpdate); window.visualViewport?.removeEventListener('scroll', viewportUpdate); window.removeEventListener('resize', viewportUpdate); window.removeEventListener('sht:settings', openSettings); window.removeEventListener('sht:filter', openFilter); window.removeEventListener('sht:keyword-panel', openKeywordPanel); window.removeEventListener('sht:text', openText); window.removeEventListener('sht:lightbox', openLightbox) })
 </script>

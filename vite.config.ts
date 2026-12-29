@@ -23,14 +23,14 @@ export default defineConfig({
       namespace: 'https://github.com/Serendipity404',
       author: 'Serendipity404',
       description: '98堂[原色花堂]浏览增强：图片与附件预览、无缝翻页、搜索优化、关键词与板块过滤',
-      version: '1.16.1',
+      version: '1.16.2',
       // Apply forum filters before first paint. Vue still waits for DOMContentLoaded.
       'run-at': 'document-start',
       match: ['https://*.sehuatang.net/*', 'https://*.sehuatang.org/*'],
       icon: projectIcon,
       license: 'MIT',
       $extra: {
-        modified: '2026-12-23 Serendipity404 — 全新「夜宴」主题界面，重构设置、关键词、阅读器与移动端控件。',
+        modified: '2026-12-29 Serendipity404 — 修复版块排序被覆盖，改进工具栏、输入法和请求超时。',
       },
       grant: ['GM_getValue', 'GM_setValue', 'GM_xmlhttpRequest'],
       connect: ['sehuatang.net', 'sehuatang.org', '*'],

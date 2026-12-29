@@ -988,7 +988,11 @@
   display: inline-flex !important;
   align-items: center;
   gap: 6px;
+  height: 100%;
   padding: 0 10px !important;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
   color: #ffeaf5 !important;
   background: rgba(255, 255, 255, 0.08) !important;
   border-radius: 999px !important;
@@ -997,6 +1001,10 @@
 #nv li .sht-nav-link:hover {
   background: rgba(255, 155, 179, 0.24) !important;
   color: #fff !important;
+}
+#nv li .sht-nav-link:focus-visible {
+  outline: 2px solid #ffe08a;
+  outline-offset: -2px;
 }
 #nv li .sht-nav-toggle::before {
   content: "";
@@ -1007,11 +1015,11 @@
   border: 1.5px solid #ffd7e5;
   background: transparent;
 }
-#nv li.sht-nav-active > a.sht-nav-toggle {
+#nv li.sht-nav-active > .sht-nav-toggle {
   color: #2a1234 !important;
   background: var(--sht-gradient) !important;
 }
-#nv li.sht-nav-active > a.sht-nav-toggle::before {
+#nv li.sht-nav-active > .sht-nav-toggle::before {
   border-color: #2a1234;
   background: #2a1234;
   box-shadow: 0 0 8px rgba(42, 18, 52, 0.45);

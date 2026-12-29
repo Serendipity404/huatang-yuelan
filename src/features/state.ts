@@ -38,14 +38,7 @@ function jumpToPage() {
     pageInput.select()
     return
   }
-  const url = new URL(location.href)
-  if (/\/forum-\d+-\d+\.html$/.test(url.pathname)) {
-    url.pathname = url.pathname.replace(/-\d+\.html$/, `-${target}.html`)
-    url.searchParams.delete('page')
-  } else {
-    url.searchParams.set('page', String(target))
-  }
-  location.assign(url.href)
+  location.assign(pageUrl(target))
 }
 export function updatePageNumber() {
   if (isMobile()) { mobileUpdate?.(); return }
@@ -92,8 +85,12 @@ export function initPageState() {
   pageInput.title = '输入页码，Enter 跳转，Esc 取消'
   pageInput.hidden = true
   pageInput.addEventListener('keydown', event => {
-    if (event.key === 'Enter') { event.preventDefault(); jumpToPage() }
-    else if (event.key === 'Escape') { event.preventDefault(); finishEditing(); pageButton?.focus() }
+    if (event.key === 'Enter') {
+      // WebKit can clear isComposing before the Enter that confirms a candidate.
+      if (event.isComposing || event.keyCode === 229) return
+      event.preventDefault()
+      jumpToPage()
+    } else if (event.key === 'Escape') { event.preventDefault(); finishEditing(); pageButton?.focus() }
   })
   pageInput.addEventListener('blur', finishEditing)
   pageInput.addEventListener('input', () => {

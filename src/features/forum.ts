@@ -1,12 +1,42 @@
+const friendlyForumPath = /\/forum-(\d+)-(\d+)\.html$/
+const forumEntryParams = new Set(['mod', 'fid', 'page', 'mobile'])
+
+function forumIdFromQuery(params: URLSearchParams): string | null {
+  const fid = params.get('fid')
+  return params.get('mod') === 'forumdisplay' && fid && /^\d+$/.test(fid) ? fid : null
+}
+
 export function forumIdFromHref(href: string): string | null {
   if (!href) return null
-  const friendly = href.match(/(?:^|\/)forum-(\d+)-\d+\.html(?:[?#]|$)/)
-  if (friendly) return friendly[1]
   try {
     const url = new URL(href, location.href)
-    return url.searchParams.get('mod') === 'forumdisplay' && /^\d+$/.test(url.searchParams.get('fid') || '') ? url.searchParams.get('fid') : null
+    return url.pathname.match(friendlyForumPath)?.[1] ?? forumIdFromQuery(url.searchParams)
   } catch { return null }
 }
+
+export function defaultForumSortUrl(href: string): URL | null {
+  const url = new URL(href)
+  const params = url.searchParams
+  // Let Discuz own explicit views, including filter parameters added by a site theme.
+  for (const key of params.keys()) {
+    if (!forumEntryParams.has(key)) return null
+  }
+
+  const friendly = url.pathname.match(friendlyForumPath)
+  if (friendly) {
+    url.pathname = '/forum.php'
+    params.set('mod', 'forumdisplay')
+    params.set('fid', friendly[1])
+    params.set('page', friendly[2])
+  } else if (url.pathname !== '/forum.php' || !forumIdFromQuery(params)) {
+    return null
+  }
+
+  params.set('orderby', 'dateline')
+  params.set('filter', 'author')
+  return url
+}
+
 export function currentForumId(): string | null { return forumIdFromHref(location.href) }
 export function cardForumId(card: Element): string | null {
   const cached = (card as HTMLElement).dataset?.shtForumId

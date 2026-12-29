@@ -78,6 +78,18 @@ it.each([
   expect(localStorage.getItem('searchPageInfiniteScroll')).toBe('true')
 })
 
+it.each([{ isComposing: true }, { keyCode: 229 }])('IME 候选确认不提交桌面页码：%j', composition => {
+  const { button, input, assign } = setup('/forum.php?mod=forumdisplay&fid=141&orderby=replies&page=3')
+  button.click()
+  input.value = '12'
+  const enter = { key: 'Enter', bubbles: true, cancelable: true }
+  input.dispatchEvent(new KeyboardEvent('keydown', { ...enter, ...composition }))
+  expect(assign).not.toHaveBeenCalled()
+  expect(input.hidden).toBe(false)
+  input.dispatchEvent(new KeyboardEvent('keydown', enter))
+  expect(assign).toHaveBeenCalledExactlyOnceWith('https://sehuatang.org/forum.php?mod=forumdisplay&fid=141&orderby=replies&page=12')
+})
+
 it('继续沿用返回顶部控件的显示条件', () => {
   const { display } = setup('/search.php?searchid=123')
   document.getElementById('scrolltop')!.style.visibility = 'hidden'

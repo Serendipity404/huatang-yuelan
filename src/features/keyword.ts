@@ -67,7 +67,12 @@ export function makeKeywordControl(nav = false) {
   const add = () => { if (addKeywords(input.value).length) input.value = '' }
   const button = document.createElement('button'); button.type = 'button'; button.textContent = '添加'; button.title = '添加到全站关键词'; button.addEventListener('click', add)
   const manage = document.createElement('button'); manage.type = 'button'; manage.textContent = '管理'; manage.title = '管理全站和板块关键词'; manage.addEventListener('click', () => window.dispatchEvent(new Event('sht:keyword-panel')))
-  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add() } })
+  input.addEventListener('keydown', event => {
+    // WebKit can clear isComposing before the Enter that confirms a candidate.
+    if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return
+    event.preventDefault()
+    add()
+  })
   box.append(input, button, manage)
   if (nav) box.classList.add('sht-keyword-nav')
   return box
